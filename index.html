@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhidmatGrid — National Shelter, Panahgah & Welfare Command</title>
+  <meta name="theme-color" content="#0EA5E9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <svg class="brand-svg" width="38" height="38" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nbg" x1="0" y1="0" x2="42" y2="42">
+              <stop offset="0%" stop-color="#10B981" />
+              <stop offset="55%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#6366F1" />
+            </linearGradient>
+          </defs>
+          <rect width="42" height="42" rx="11" fill="url(#nbg)" />
+          <path d="M21 8.5L9.5 17.5V31.5C9.5 32.33 10.17 33 11 33H31C31.83 33 32.5 32.33 32.5 31.5V17.5L21 8.5Z"
+            stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="rgba(255,255,255,0.12)" />
+          <path d="M21 15.5V26.5M15.5 21H26.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <div><span class="brand-name">Khidmat<span class="brand-accent">Grid</span></span><span class="brand-sub"
+            data-i18n="brand_sub">Civic Welfare OS</span></div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#network-map" data-i18n="nav_map">Maps & 3D</a>
+        <a href="#directory" data-i18n="nav_shelters">Shelters</a>
+        <a href="#ledger" data-i18n="nav_ledger">Analytics</a>
+        <a href="#urgent" data-i18n="nav_urgent">Urgent</a>
+        <a href="#tracker" data-i18n="nav_tracker">Tracker</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-icon-ghost" id="themeToggleBtn" title="Dark / Light Mode">🌙</button>
+        <button type="button" class="btn-pill-ghost" id="langToggleBtn">اردو</button>
+        <button type="button" class="btn-pill-ghost hide-sm" id="openAccountBtn"
+          data-i18n="btn_account">Account</button>
+        <button type="button" class="btn-pill-ghost hide-sm" id="openOfficerBtn"
+          data-i18n="btn_officer">Officer</button>
+        <button type="button" class="btn-sos-pill hide-xs" id="openSosBtn" data-i18n="btn_sos">SOS 115</button>
+        <button type="button" class="btn btn-glow btn-xs" id="openRequestBtn" data-i18n="btn_request">+ Aid</button>
+        <button type="button" class="hamburger-btn" id="mobileMenuBtn" aria-label="Menu"
+          aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#network-map" class="mobile-nav-link">Maps & 3D Structure</a>
+      <a href="#directory" class="mobile-nav-link">36 Shelters & Centers</a>
+      <a href="#ledger" class="mobile-nav-link">Analytics & Reports</a>
+      <a href="#urgent" class="mobile-nav-link">Urgent Blood & Aid</a>
+      <a href="#tracker" class="mobile-nav-link">Track Token & Pass</a>
+      <div class="mobile-drawer-btns">
+        <button type="button" class="btn btn-outline btn-sm" id="mobileAccountBtn">Account</button>
+        <button type="button" class="btn btn-glow btn-sm" id="mobileOfficerBtn">Officer Console</button>
+        <button type="button" class="btn btn-rose btn-sm" id="mobileSosBtn">SOS 115</button>
+        <button type="button" class="btn btn-soft btn-sm" id="mobileThemeBtn">Dark/Light</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-obsidian no-print">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="status-pill-dark"><span class="pulse-dot"></span><span class="mono-text" id="topSummaryText">36
+            VERIFIED FACILITIES • LOCAL PROTOTYPE</span></div>
+        <h1><span data-i18n="hero_title_1">Real-time welfare infrastructure for</span> <span class="hero-gradient-text"
+            data-i18n="hero_title_2">every shelter & family.</span></h1>
+        <p class="hero-subtitle" data-i18n="hero_desc">Verified Edhi Villages, Saylani & PBM Panahgahs, Dar-ul-Aman, and
+          local shelters across Karachi, Lahore, Islamabad, and Peshawar — with Google Directions, GPS Nearest Finder,
+          2D/3D Structures, and QR Passes.</p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-glow btn-md" id="heroRequestBtn" data-i18n="hero_btn_1">Book Shelter /
+            Request Aid →</button>
+          <button type="button" class="btn btn-dark-glass btn-md" id="heroNearestBtn" data-i18n="hero_btn_gps">📍 Find
+            Nearest (GPS)</button>
+          <a href="#network-map" class="btn btn-dark-glass btn-md" data-i18n="hero_btn_2">2D / 3D & Google Map</a>
+        </div>
+        <div class="hero-kpi-bento">
+          <div class="kpi-glass"><span class="kpi-label" data-i18n="kpi_beds">Demo Free Beds</span><strong
+              class="mono-num text-mint" id="kpiFreeBeds">0</strong></div>
+          <div class="kpi-glass"><span class="kpi-label" data-i18n="kpi_families">Families Assisted</span><strong
+              class="mono-num text-sky" id="statFamilies">1,842</strong></div>
+          <div class="kpi-glass"><span class="kpi-label" data-i18n="kpi_volunteers">Active Volunteers</span><strong
+              class="mono-num text-lavender" id="statVolunteers">428</strong></div>
+          <div class="kpi-glass"><span class="kpi-label" data-i18n="kpi_verify">Target Verification</span><strong
+              class="mono-num text-gold">&lt; 4 hrs</strong></div>
+        </div>
+      </div>
+
+      <aside class="glass-command-card">
+        <div class="glass-tabs">
+          <button type="button" class="glass-tab active" id="tabMatchBtn" data-i18n="tab_match">Smart Match AI</button>
+          <button type="button" class="glass-tab" id="tabFeedBtn" data-i18n="tab_feed">Demo Activity Log</button>
+        </div>
+        <div class="glass-tab-body" id="tabMatchBody">
+          <div class="match-head-row">
+            <p class="glass-sub" style="margin-bottom:0;" data-i18n="match_sub">Weighted match by beds, need & GPS:</p>
+            <button type="button" class="hud-btn" id="matchGpsBtn">📍 GPS</button>
+          </div>
+          <div class="dark-form-grid" style="margin-top:10px;">
+            <div class="dark-field"><label for="matchCity" data-i18n="lbl_city">City</label>
+              <select id="matchCity">
+                <option value="Auto">Auto (Nearest GPS)</option>
+                <option value="Karachi" selected>Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Peshawar">Peshawar</option>
+              </select>
+            </div>
+            <div class="dark-field"><label for="matchNeed" data-i18n="lbl_need">Support Need</label>
+              <select id="matchNeed">
+                <option value="Shelter">Overnight Shelter Bed</option>
+                <option value="Food">Hot Meals / Rashan</option>
+                <option value="Medical">Medical / OPD</option>
+                <option value="Education">IT / Skill Course</option>
+              </select>
+            </div>
+          </div>
+          <div class="dark-field" style="margin-bottom:12px;"><label for="matchScale" data-i18n="lbl_scale">Facility
+              Scale</label>
+            <select id="matchScale">
+              <option value="Any">Any Available (Best Score)</option>
+              <option value="Large">Large Flagship (100+ Beds)</option>
+              <option value="Small">Small Local Panahgah</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-glow btn-full btn-sm" id="runMatchBtn" data-i18n="btn_match">Find Best
+            Available Match</button>
+          <div class="match-results" id="matchResults"></div>
+        </div>
+        <div class="glass-tab-body hidden" id="tabFeedBody">
+          <div class="demo-notice-dark" data-i18n="demo_notice">Prototype Log (Local Browser Storage • Simulated
+            Telemetry)</div>
+          <div class="feed-list-dark" id="fieldFeedList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="network-map" class="section-map no-print">
+    <div class="container">
+      <div class="section-header-row">
+        <div><span class="kicker-pill" data-i18n="map_kicker">2D, 3D & GOOGLE MAPS STUDIO</span>
+          <h2 data-i18n="map_title">Interactive Map, 2D Blueprints & 3D Network</h2>
+        </div>
+        <div class="structure-controls-bar">
+          <div class="structure-switcher">
+            <button type="button" class="struct-btn active" id="mode2dMapBtn" data-i18n="mode_2d_map">2D Map</button>
+            <button type="button" class="struct-btn" id="modeGoogleMapBtn" data-i18n="mode_google_map">Google
+              Map</button>
+            <button type="button" class="struct-btn" id="mode3dMapBtn" data-i18n="mode_3d_map">3D Network</button>
+            <button type="button" class="struct-btn" id="mode2dPlanBtn" data-i18n="mode_2d_plan">2D Floorplan</button>
+            <button type="button" class="struct-btn" id="mode3dBldgBtn" data-i18n="mode_3d_bldg">3D Building</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" id="findNearestMapBtn">📍 Nearest</button>
+          <button type="button" class="btn btn-soft btn-xs" onclick="selectCityTab('All')"
+            data-i18n="btn_reset_city">All Cities</button>
+        </div>
+      </div>
+
+      <div class="gps-status-bar hidden" id="gpsStatusBar">
+        <span id="gpsStatusText">GPS Active</span>
+        <button type="button" class="btn btn-glow btn-xs" id="gpsJumpNearestBtn">Open Nearest Shelter</button>
+      </div>
+
+      <div class="structure-subbar hidden" id="structureShelterBar">
+        <div class="structure-subbar-left">
+          <span class="mono-text" style="font-size:0.75rem;color:#38BDF8;font-weight:700;"
+            data-i18n="lbl_inspect_bldg">INSPECT FACILITY STRUCTURE:</span>
+          <select id="structureShelterSelect"></select>
+        </div>
+        <div class="structure-subbar-meta mono-num" id="structureShelterMeta">Loading...</div>
+      </div>
+
+      <div class="map-bento">
+        <div class="svg-map-card structure-stage">
+          <!-- VIEW 1: 2D SVG Map (Default Active, Instant Render) -->
+          <div id="view2dMapWrap">
+            <svg viewBox="0 0 640 350" class="civic-map-svg" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="2D Network Map">
+              <defs>
+                <radialGradient id="mg" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="rgba(14,165,233,0.22)" />
+                  <stop offset="100%" stop-color="rgba(11,17,32,0)" />
+                </radialGradient>
+              </defs>
+              <rect width="640" height="350" rx="14" fill="#0B1120" />
+              <rect width="640" height="350" rx="14" fill="url(#mg)" />
+              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                <line x1="0" y1="70" x2="640" y2="70" />
+                <line x1="0" y1="140" x2="640" y2="140" />
+                <line x1="0" y1="210" x2="640" y2="210" />
+                <line x1="0" y1="280" x2="640" y2="280" />
+                <line x1="128" y1="0" x2="128" y2="350" />
+                <line x1="256" y1="0" x2="256" y2="350" />
+                <line x1="384" y1="0" x2="384" y2="350" />
+                <line x1="512" y1="0" x2="512" y2="350" />
+              </g>
+              <path
+                d="M 110 295 L 90 250 L 115 190 L 180 140 L 235 62 L 320 35 L 425 55 L 495 135 L 485 195 L 390 245 L 285 275 L 180 300 Z"
+                fill="rgba(14,165,233,0.05)" stroke="rgba(56,189,248,0.25)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <path d="M 165 272 Q 320 225 460 165" stroke="#0EA5E9" stroke-width="2.2" stroke-dasharray="5 5"
+                fill="none" opacity="0.75" />
+              <text x="305" y="232" fill="#7DD3FC" font-size="9" font-family="JetBrains Mono, monospace">~1,210 km
+                Corridor</text>
+              <path d="M 460 165 Q 435 118 395 86" stroke="#8B5CF6" stroke-width="2.2" stroke-dasharray="5 5"
+                fill="none" opacity="0.75" />
+              <text x="442" y="128" fill="#C4B5FD" font-size="9" font-family="JetBrains Mono, monospace">~375 km</text>
+              <path d="M 395 86 Q 340 68 282 64" stroke="#10B981" stroke-width="2.2" stroke-dasharray="5 5" fill="none"
+                opacity="0.75" />
+              <text x="318" y="60" fill="#6EE7B7" font-size="9" font-family="JetBrains Mono, monospace">~185 km</text>
+              <g class="map-node" tabindex="0" role="button" data-city-node="Peshawar">
+                <circle cx="282" cy="64" r="22" fill="rgba(245,158,11,0.2)" />
+                <circle cx="282" cy="64" r="9" fill="#F59E0B" stroke="#fff" stroke-width="2.5" />
+                <text x="172" y="58" fill="#fff" font-size="13" font-weight="700"
+                  font-family="Plus Jakarta Sans,sans-serif">Peshawar</text>
+                <text x="172" y="74" fill="#FCD34D" font-size="10" font-family="JetBrains Mono,monospace"
+                  id="mapCountPeshawar">5 Hubs</text>
+              </g>
+              <g class="map-node" tabindex="0" role="button" data-city-node="Islamabad">
+                <circle cx="395" cy="86" r="24" fill="rgba(16,185,129,0.2)" />
+                <circle cx="395" cy="86" r="10" fill="#10B981" stroke="#fff" stroke-width="2.5" />
+                <text x="424" y="81" fill="#fff" font-size="13" font-weight="700"
+                  font-family="Plus Jakarta Sans,sans-serif">Islamabad</text>
+                <text x="424" y="97" fill="#6EE7B7" font-size="10" font-family="JetBrains Mono,monospace"
+                  id="mapCountIslamabad">7 Hubs</text>
+              </g>
+              <g class="map-node" tabindex="0" role="button" data-city-node="Lahore">
+                <circle cx="460" cy="165" r="26" fill="rgba(139,92,246,0.22)" />
+                <circle cx="460" cy="165" r="11" fill="#8B5CF6" stroke="#fff" stroke-width="2.5" />
+                <text x="492" y="162" fill="#fff" font-size="13" font-weight="700"
+                  font-family="Plus Jakarta Sans,sans-serif">Lahore</text>
+                <text x="492" y="178" fill="#C4B5FD" font-size="10" font-family="JetBrains Mono,monospace"
+                  id="mapCountLahore">10 Hubs</text>
+              </g>
+              <g class="map-node" tabindex="0" role="button" data-city-node="Karachi">
+                <circle cx="165" cy="272" r="30" fill="rgba(14,165,233,0.25)" />
+                <circle cx="165" cy="272" r="12" fill="#0EA5E9" stroke="#fff" stroke-width="2.5" />
+                <text x="204" y="268" fill="#fff" font-size="14" font-weight="800"
+                  font-family="Plus Jakarta Sans,sans-serif">Karachi Coastal Hub</text>
+                <text x="204" y="284" fill="#7DD3FC" font-size="10.5" font-family="JetBrains Mono,monospace"
+                  id="mapCountKarachi">14 Hubs</text>
+              </g>
+              <text x="20" y="330" fill="rgba(255,255,255,0.55)" font-size="10"
+                font-family="JetBrains Mono,monospace">2D TOPOLOGY • CLICK ANY CITY NODE OR SWITCH TO GOOGLE MAP /
+                3D</text>
+            </svg>
+          </div>
+
+          <!-- VIEW 2: Google Maps Embed -->
+          <div id="viewGoogleMapWrap" class="hidden" style="background:#E2E8F0;">
+            <iframe id="googleMapFrame" title="Google Maps Shelters" width="100%" height="390"
+              style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="about:blank"></iframe>
+          </div>
+
+          <!-- VIEW 3: 3D Network Canvas -->
+          <div id="view3dMapWrap" class="canvas-3d-wrap hidden">
+            <canvas id="canvas3dNetwork"></canvas>
+            <div class="canvas-3d-hud-top"><span class="hud-badge">3D NETWORK • DRAG TO ROTATE • CLICK TOWER</span>
+            </div>
+            <div class="canvas-3d-hud-bottom">
+              <button type="button" class="hud-btn" id="net3dRotLeft">⟲</button>
+              <button type="button" class="hud-btn" id="net3dRotRight">⟳</button>
+              <button type="button" class="hud-btn" id="net3dZoomIn">+</button>
+              <button type="button" class="hud-btn" id="net3dZoomOut">−</button>
+              <button type="button" class="hud-btn" id="net3dAutoBtn">Auto: ON</button>
+              <button type="button" class="hud-btn" id="net3dResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <!-- VIEW 4: 2D Floorplan -->
+          <div id="view2dPlanWrap" class="blueprint-wrap hidden">
+            <div id="blueprintSvgContainer"></div>
+          </div>
+
+          <!-- VIEW 5: 3D Building -->
+          <div id="view3dBldgWrap" class="canvas-3d-wrap hidden">
+            <canvas id="canvas3dBuilding"></canvas>
+            <div class="canvas-3d-hud-top"><span class="hud-badge" id="bldg3dHudTitle">3D ARCHITECTURE</span></div>
+            <div class="canvas-3d-hud-bottom">
+              <button type="button" class="hud-btn" id="bldg3dRotLeft">⟲</button>
+              <button type="button" class="hud-btn" id="bldg3dRotRight">⟳</button>
+              <button type="button" class="hud-btn" id="bldg3dZoomIn">+</button>
+              <button type="button" class="hud-btn" id="bldg3dZoomOut">−</button>
+              <button type="button" class="hud-btn" id="bldg3dAutoBtn">Auto: ON</button>
+              <button type="button" class="hud-btn" id="bldg3dResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="city-matrix-vertical" id="cityCapacityStrip"></div>
+      </div>
+
+      <div class="integrity-banner">
+        <span class="integrity-badge">VERIFIED REGISTRY VS LOCAL DEMO</span>
+        <span data-i18n="integrity_note">All 36 facility names, addresses, coordinates & helplines are verified from
+          PBM, Edhi, Saylani, Chhipa, Alkhidmat & Social Welfare records. Live bed counts & bookings run locally in
+          browser storage (Supabase ready).</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="directory" class="section no-print">
+    <div class="container">
+      <div class="section-header-row">
+        <div><span class="kicker-pill" data-i18n="dir_kicker">COMPLETE MUNICIPAL & NGO REGISTRY</span>
+          <h2 data-i18n="dir_title">Shelters, Panahgahs & Support Centers</h2>
+        </div>
+        <div class="view-controls-right">
+          <button type="button" class="btn btn-outline btn-xs" id="gpsNearestDirBtn">📍 Nearest (GPS)</button>
+          <label class="toggle-switch"><input type="checkbox" id="freeOnlyToggle" /><span
+              class="toggle-slider"></span><span class="toggle-label" data-i18n="lbl_free_only">Free Beds
+              Only</span></label>
+          <div class="view-switcher">
+            <button type="button" class="view-btn active" id="viewGridBtn" data-i18n="btn_grid">Grid View</button>
+            <button type="button" class="view-btn" id="viewTableBtn" data-i18n="btn_table">Table View</button>
+          </div>
+        </div>
+      </div>
+      <div class="city-tabs" id="cityTabs"></div>
+      <div class="toolbar">
+        <div class="search-field-wrap">
+          <div class="search-field">
+            <span>🔍</span>
+            <input type="text" id="searchInput" autocomplete="off"
+              placeholder="Search area, shelter, road (e.g. Lyari, Thokar, G-9, Edhi, Kamahan)..." />
+            <button type="button" class="clear-search hidden" id="clearSearchBtn">&times;</button>
+          </div>
+          <div class="search-suggestions hidden" id="searchSuggestions"></div>
+        </div>
+        <div class="toolbar-selects">
+          <select id="scaleFilter">
+            <option value="All">All Sizes</option>
+            <option value="Large">Large Hubs (100+ Beds)</option>
+            <option value="Small">Small Shelters (&lt;100)</option>
+            <option value="Service">Clinics / Ration / IT</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Shelter">Panahgah & Shelter</option>
+            <option value="Food">Food & Dastarkhwan</option>
+            <option value="Medical">Medical & Clinics</option>
+            <option value="Education">Education & Vocational</option>
+          </select>
+          <select id="sortFilter">
+            <option value="default">Sort: Featured</option>
+            <option value="nearest">Nearest Distance (GPS)</option>
+            <option value="freeDesc">Most Free Beds</option>
+            <option value="capDesc">Largest Capacity</option>
+            <option value="az">Name (A-Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="servicesContainer"></div>
+    </div>
+  </section>
+
+  <section id="ledger" class="section section-tinted no-print">
+    <div class="container">
+      <div class="section-header-row">
+        <div><span class="kicker-pill" data-i18n="ledger_kicker">SIMULATED AUDIT & ANALYTICS</span>
+          <h2 data-i18n="ledger_title">Resource Distribution & Demo Capacity</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="mono-pill" id="ledgerTotalBeds">MONITORING 0 BEDS</span>
+          <button type="button" class="btn btn-outline btn-xs" id="exportPublicCsvBtn">⬇ Export CSV</button>
+        </div>
+      </div>
+      <div class="ledger-grid">
+        <div class="surface-card">
+          <h3 data-i18n="ledger_alloc_title">City-Wise Bed Utilization (Demo Data)</h3>
+          <p class="muted-text" data-i18n="ledger_alloc_sub">Updates dynamically when beds are booked, cancelled, or
+            adjusted in Officer Console.</p>
+          <div class="bars-stack" id="cityOccupancyBars"></div>
+        </div>
+        <div class="surface-card donut-layout">
+          <div>
+            <h3 data-i18n="ledger_cat_title">Welfare Resource Split</h3>
+            <p class="muted-text" data-i18n="ledger_cat_sub">Target operational allocation across 4 community pillars.
+            </p>
+            <div class="legend-list">
+              <div class="legend-item"><span class="dot dot-emerald"></span><span>Shelter & Panahgahs</span><strong
+                  class="mono-num">42%</strong></div>
+              <div class="legend-item"><span class="dot dot-amber"></span><span>Rashan & Dastarkhwan</span><strong
+                  class="mono-num">31%</strong></div>
+              <div class="legend-item"><span class="dot dot-blue"></span><span>Medical & Dialysis</span><strong
+                  class="mono-num">18%</strong></div>
+              <div class="legend-item"><span class="dot dot-violet"></span><span>IT & Youth Skills</span><strong
+                  class="mono-num">9%</strong></div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg width="164" height="164" viewBox="0 0 164 164">
+              <circle cx="82" cy="82" r="62" fill="none" stroke="#E2E8F0" stroke-width="18" />
+              <circle cx="82" cy="82" r="62" fill="none" stroke="#10B981" stroke-width="18"
+                stroke-dasharray="163.6 389.5" transform="rotate(-90 82 82)" />
+              <circle cx="82" cy="82" r="62" fill="none" stroke="#F59E0B" stroke-width="18"
+                stroke-dasharray="120.7 389.5" stroke-dashoffset="-163.6" transform="rotate(-90 82 82)" />
+              <circle cx="82" cy="82" r="62" fill="none" stroke="#0EA5E9" stroke-width="18"
+                stroke-dasharray="70.1 389.5" stroke-dashoffset="-284.3" transform="rotate(-90 82 82)" />
+              <circle cx="82" cy="82" r="62" fill="none" stroke="#8B5CF6" stroke-width="18"
+                stroke-dasharray="35.1 389.5" stroke-dashoffset="-354.4" transform="rotate(-90 82 82)" />
+              <text x="82" y="78" text-anchor="middle" fill="#0F172A" font-size="18" font-weight="800"
+                font-family="JetBrains Mono,monospace">100%</text>
+              <text x="82" y="96" text-anchor="middle" fill="#64748B" font-size="10" font-weight="600">DEMO MODEL</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="urgent" class="section no-print">
+    <div class="container">
+      <div class="section-header-row">
+        <div><span class="kicker-pill kicker-rose" data-i18n="urgent_kicker">COMMUNITY RAPID EXCHANGE (DEMO)</span>
+          <h2 data-i18n="urgent_title">Urgent Blood, Medicine & Ration Alerts</h2>
+        </div>
+        <button type="button" class="btn btn-rose btn-sm" id="openUrgentModalBtn" data-i18n="btn_post_urgent">+ Post
+          Urgent Need</button>
+      </div>
+      <div class="urgent-filter-bar" id="urgentFilterBar">
+        <button type="button" class="city-tab active" data-urg-filter="All">All Alerts</button>
+        <button type="button" class="city-tab" data-urg-filter="Blood Needed">Blood Needed</button>
+        <button type="button" class="city-tab" data-urg-filter="Emergency Medicine">Medicine</button>
+        <button type="button" class="city-tab" data-urg-filter="Shelter Bed Urgent">Shelter Urgent</button>
+        <button type="button" class="city-tab" data-urg-filter="Ration Alert">Ration Alert</button>
+      </div>
+      <div class="urgent-grid" id="urgentGrid"></div>
+    </div>
+  </section>
+
+  <section id="tracker" class="section section-obsidian no-print">
+    <div class="container tracker-layout">
+      <div class="tracker-left">
+        <span class="kicker-pill kicker-dark" data-i18n="track_kicker">END-TO-END ACCOUNTABILITY</span>
+        <h2 data-i18n="track_title">Track, Cancel or Print QR Aid Pass</h2>
+        <p data-i18n="track_desc">Every booking or waitlist request receives a unique verification token. Check
+          progress, cancel a booking to free the bed, or print a scannable QR Aid Pass.</p>
+        <div class="tracker-input-row">
+          <input type="text" id="trackingIdInput" class="mono-input" placeholder="Enter Token ID (e.g. KHD-1001)" />
+          <button type="button" class="btn btn-glow" id="trackBtn" data-i18n="track_btn">Verify Status</button>
+        </div>
+        <div class="demo-chips">
+          <span>Demo Tokens:</span>
+          <button type="button" class="sample-chip" data-id="KHD-1001">KHD-1001</button>
+          <button type="button" class="sample-chip" data-id="KHD-1002">KHD-1002</button>
+          <button type="button" class="sample-chip" data-id="KHD-1003">KHD-1003</button>
+          <button type="button" class="sample-chip" id="myHistoryQuickBtn">My Booking History</button>
+        </div>
+      </div>
+      <div class="tracker-panel" id="trackerResult"></div>
+    </div>
+  </section>
+
+  <section id="participate" class="section no-print">
+    <div class="container">
+      <div class="section-header-row">
+        <div><span class="kicker-pill" data-i18n="contrib_kicker">CIVIC PARTICIPATION</span>
+          <h2 data-i18n="contrib_title">Register as a Field Volunteer or Pledge Supplies</h2>
+        </div>
+      </div>
+      <div class="forms-grid">
+        <div class="surface-card">
+          <div class="form-box-head">
+            <div class="icon-badge badge-emerald">🤝</div>
+            <div>
+              <h3 data-i18n="vol_form_title">Field Volunteer Registration</h3>
+              <p data-i18n="vol_form_sub">Join a city hub for shelter support or ration verification.</p>
+            </div>
+          </div>
+          <form id="volunteerForm">
+            <div class="input-group"><label for="volName">Full Name</label><input type="text" id="volName" required
+                minlength="2" placeholder="e.g. Hamza Siddiqui" /></div>
+            <div class="input-row">
+              <div class="input-group"><label for="volCity">Assigned City</label><select id="volCity">
+                  <option>Karachi</option>
+                  <option>Lahore</option>
+                  <option>Islamabad</option>
+                  <option>Peshawar</option>
+                </select></div>
+              <div class="input-group"><label for="volRole">Duty Division</label><select id="volRole">
+                  <option>Shelter Night Desk</option>
+                  <option>Ration Verification</option>
+                  <option>Medical & Ambulance</option>
+                  <option>IT & Youth Training</option>
+                </select></div>
+            </div>
+            <div class="input-group"><label for="volPhone">Pakistani Mobile</label><input type="tel" id="volPhone"
+                required placeholder="03XX-XXXXXXX" /></div>
+            <button type="submit" class="btn btn-glow btn-full" data-i18n="btn_vol_submit">Register Volunteer
+              Profile</button>
+          </form>
+        </div>
+        <div class="surface-card">
+          <div class="form-box-head">
+            <div class="icon-badge badge-violet">📦</div>
+            <div>
+              <h3 data-i18n="pledge_form_title">Direct Essential Supplies Pledge</h3>
+              <p data-i18n="pledge_form_sub">Commit winter blankets, ration packs, or medical kits.</p>
+            </div>
+          </div>
+          <form id="pledgeForm">
+            <div class="input-row">
+              <div class="input-group"><label for="donorName">Donor / Organization</label><input type="text"
+                  id="donorName" required minlength="2" placeholder="e.g. Al-Noor Traders" /></div>
+              <div class="input-group"><label for="donorPhone">Contact Number</label><input type="tel" id="donorPhone"
+                  required placeholder="03XX-XXXXXXX" /></div>
+            </div>
+            <div class="input-row">
+              <div class="input-group"><label for="pledgeItem">Supply Item</label><select id="pledgeItem">
+                  <option>Winter Blanket & Bedding Kit</option>
+                  <option>Monthly Family Ration Pack</option>
+                  <option>Emergency Medical Kit</option>
+                  <option>Hot Meal Sponsorship (50 People)</option>
+                </select></div>
+              <div class="input-group"><label for="pledgeQty">Units</label><input type="number" id="pledgeQty" min="1"
+                  max="5000" value="10" required /></div>
+            </div>
+            <div class="input-group"><label for="pledgeCity">Destination Hub</label><select id="pledgeCity">
+                <option>Karachi (Mithadar / Lyari / Korangi)</option>
+                <option>Lahore (Railway Station / Badami Bagh)</option>
+                <option>Islamabad (G-9/4 / Faizabad / Tarlai)</option>
+                <option>Peshawar (Pajjagi Rd / Kohat Adda)</option>
+              </select></div>
+            <button type="submit" class="btn btn-indigo btn-full" data-i18n="btn_pledge_submit">Commit Supply
+              Pledge</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="brand">
+        <div><span class="brand-name">Khidmat<span class="brand-accent">Grid</span></span><span
+            class="brand-sub">Unified 2D/3D Shelter, Maps & Welfare OS</span></div>
+      </div>
+      <div class="footer-meta"><span>Karachi • Lahore • Islamabad • Peshawar</span><span>•</span><span>Verified Registry
+          + Prototype Simulation</span></div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal-overlay no-print" id="facilityModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><span class="kicker-pill" id="facModalTag">FACILITY</span>
+          <h3 id="facModalTitle">Name</h3>
+          <p id="facModalAddress">Address</p>
+        </div><button type="button" class="close-btn" id="closeFacilityModal">&times;</button>
+      </div>
+      <div id="facModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay no-print" id="requestModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div><span class="kicker-pill">CITIZEN INTAKE & WAITLIST</span>
+          <h3 id="reqModalTitle">Book Shelter Bed or Request Aid</h3>
+          <p>Generates an instant QR tracking token (or adds to Waitlist if full).</p>
+        </div><button type="button" class="close-btn" id="closeRequestModal">&times;</button>
+      </div>
+      <div id="reqWaitlistNotice" class="waitlist-notice hidden">All beds at this shelter are occupied. Submitting
+        places you on the <strong>Priority Waiting List</strong>!</div>
+      <form id="aidRequestForm">
+        <div class="input-group"><label for="reqCenter">Target Facility</label><input type="text" id="reqCenter"
+            placeholder="Leave blank for nearest hub" /></div>
+        <div class="input-row">
+          <div class="input-group"><label for="reqName">Applicant Name</label><input type="text" id="reqName" required
+              minlength="2" placeholder="Full name" /></div>
+          <div class="input-group"><label for="reqPhone">Pakistani Mobile</label><input type="tel" id="reqPhone"
+              required placeholder="03XX-XXXXXXX" /></div>
+        </div>
+        <div class="input-row">
+          <div class="input-group"><label for="reqCity">City</label><select id="reqCity">
+              <option>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Peshawar</option>
+            </select></div>
+          <div class="input-group"><label for="reqCategory">Assistance Type</label><select id="reqCategory">
+              <option>Shelter Bed / Panahgah</option>
+              <option>Food & Monthly Ration</option>
+              <option>Medical & Emergency Care</option>
+              <option>Education / Skill Scholarship</option>
+            </select></div>
+        </div>
+        <div class="input-group"><label for="reqAddress">Area & Family Notes</label><textarea id="reqAddress" rows="2"
+            required placeholder="Street/area, family members, or urgent need..."></textarea></div>
+        <button type="submit" class="btn btn-glow btn-full" id="reqSubmitBtn">Submit & Generate QR Token</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay no-print" id="urgentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div><span class="kicker-pill kicker-rose">RAPID EXCHANGE (DEMO)</span>
+          <h3>Broadcast Urgent Need</h3>
+          <p>Post blood, medicine, shelter, or ration alerts.</p>
+        </div><button type="button" class="close-btn" id="closeUrgentModal">&times;</button>
+      </div>
+      <form id="urgentPostForm">
+        <div class="input-group"><label for="urgTitle">Requirement Title</label><input type="text" id="urgTitle"
+            required minlength="4" placeholder="e.g. Urgent AB- Blood at Jinnah Hospital" /></div>
+        <div class="input-row">
+          <div class="input-group"><label for="urgType">Alert Type</label><select id="urgType">
+              <option>Blood Needed</option>
+              <option>Emergency Medicine</option>
+              <option>Shelter Bed Urgent</option>
+              <option>Ration Alert</option>
+            </select></div>
+          <div class="input-group"><label for="urgCity">City & Area</label><input type="text" id="urgCity" required
+              placeholder="e.g. Lahore - Mayo Hospital" /></div>
+        </div>
+        <div class="input-row">
+          <div class="input-group"><label for="urgContact">Contact Number</label><input type="tel" id="urgContact"
+              required placeholder="03XX-XXXXXXX" /></div>
+          <div class="input-group"><label for="urgNgo">NGO / Desk (Optional)</label><input type="text" id="urgNgo"
+              placeholder="e.g. Edhi / Alkhidmat" /></div>
+        </div>
+        <button type="submit" class="btn btn-rose btn-full">Publish Live Alert</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay no-print" id="accountModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><span class="kicker-pill">USER ACCOUNT (LOCAL DEMO AUTH)</span>
+          <h3>Citizen & Volunteer Portal</h3>
+          <p>Sign in locally to view personal booking history and QR Aid Passes.</p>
+        </div><button type="button" class="close-btn" id="closeAccountModal">&times;</button>
+      </div>
+      <div id="accountAuthView">
+        <div class="officer-tabs"><button type="button" class="officer-tab active" id="accTabLogin">Sign
+            In</button><button type="button" class="officer-tab" id="accTabRegister">Register</button><button
+            type="button" class="officer-tab" id="accTabRecover">Reset PIN</button></div>
+        <form id="loginForm">
+          <div class="input-row">
+            <div class="input-group"><label for="loginPhone">Mobile Number</label><input type="text" id="loginPhone"
+                required placeholder="0300-1122334" /></div>
+            <div class="input-group"><label for="loginPin">PIN</label><input type="password" id="loginPin" required
+                placeholder="1234" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="submit" class="btn btn-glow"
+              style="flex:1;">Sign In</button><button type="button" class="btn btn-outline"
+              id="demoCitizenQuickBtn">Quick Demo Citizen</button></div>
+        </form>
+        <form id="registerForm" class="hidden">
+          <div class="input-row">
+            <div class="input-group"><label for="regName">Full Name</label><input type="text" id="regName" required />
+            </div>
+            <div class="input-group"><label for="regRole">Role</label><select id="regRole">
+                <option value="Citizen">Citizen</option>
+                <option value="Volunteer">Volunteer</option>
+              </select></div>
+          </div>
+          <div class="input-row">
+            <div class="input-group"><label for="regPhone">Mobile</label><input type="tel" id="regPhone" required
+                placeholder="03XX-XXXXXXX" /></div>
+            <div class="input-group"><label for="regCity">City</label><select id="regCity">
+                <option>Karachi</option>
+                <option>Lahore</option>
+                <option>Islamabad</option>
+                <option>Peshawar</option>
+              </select></div>
+          </div>
+          <div class="input-group"><label for="regPin">PIN (Min 4)</label><input type="password" id="regPin" required
+              minlength="4" /></div><button type="submit" class="btn btn-glow btn-full">Create Profile</button>
+        </form>
+        <form id="recoverForm" class="hidden">
+          <div class="input-row">
+            <div class="input-group"><label for="recPhone">Registered Mobile</label><input type="tel" id="recPhone"
+                required /></div>
+            <div class="input-group"><label for="recNewPin">New PIN</label><input type="password" id="recNewPin"
+                required minlength="4" /></div>
+          </div><button type="submit" class="btn btn-indigo btn-full">Reset PIN</button>
+        </form>
+      </div>
+      <div id="accountProfileView" class="hidden">
+        <div class="profile-summary-bar">
+          <div><strong id="profDisplayName">User</strong> <span class="tag-cat cat-Shelter"
+              id="profDisplayRole">Citizen</span>
+            <p class="mono-num" id="profDisplayMeta" style="font-size:0.8rem;color:var(--muted);"></p>
+          </div><button type="button" class="btn btn-outline btn-xs" id="accountLogoutBtn">Logout</button>
+        </div>
+        <h4 style="margin:14px 0 8px;font-size:0.9rem;">Personal Request & Booking History</h4>
+        <div class="officer-queue" id="personalHistoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay no-print" id="officerModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div><span class="kicker-pill">ADMIN & OFFICER COMMAND</span>
+          <h3>Welfare Officer Operations Dashboard</h3>
+          <p>Role-based demo login (PIN: 1234), approvals, shelter CRUD, waitlist & CSV/PDF reports.</p>
+        </div><button type="button" class="close-btn" id="closeOfficerModal">&times;</button>
+      </div>
+      <div id="officerAuthGate">
+        <form id="officerLoginForm">
+          <div class="input-row">
+            <div class="input-group"><label for="offAccountSelect">Officer Account</label><select id="offAccountSelect">
+                <option value="super">Super Admin (All Cities)</option>
+                <option value="Karachi">Karachi Officer</option>
+                <option value="Lahore">Lahore Officer</option>
+                <option value="Islamabad">Islamabad Officer</option>
+                <option value="Peshawar">Peshawar Officer</option>
+              </select></div>
+            <div class="input-group"><label for="offPinInput">Demo PIN (1234)</label><input type="password"
+                id="offPinInput" value="1234" required /></div>
+          </div><button type="submit" class="btn btn-glow btn-full">Unlock Officer Dashboard</button>
+        </form>
+      </div>
+      <div id="officerDashboardBody" class="hidden">
+        <div class="officer-top-strip"><span class="status-chip" id="officerActiveBadge">Super Admin</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-xs"
+              id="exportCsvBtn">⬇ CSV</button><button type="button" class="btn btn-outline btn-xs" id="exportPdfBtn">🖨
+              PDF</button><button type="button" class="btn btn-outline btn-xs" id="resetDemoBtn">Reset</button><button
+              type="button" class="btn btn-rose btn-xs" id="officerLogoutBtn">Lock</button></div>
+        </div>
+        <div class="officer-tabs"><button type="button" class="officer-tab active"
+            id="offTabQueue">Requests</button><button type="button" class="officer-tab"
+            id="offTabWaitlist">Waitlist</button><button type="button" class="officer-tab"
+            id="offTabBeds">Beds</button><button type="button" class="officer-tab" id="offTabShelters">Add/Remove
+            Shelters</button><button type="button" class="officer-tab" id="offTabRecords">Volunteers & Pledges</button>
+        </div>
+        <div class="officer-queue" id="officerQueueList"></div>
+        <div class="officer-queue hidden" id="officerWaitlistList"></div>
+        <div class="officer-queue hidden" id="officerBedList"></div>
+        <div class="hidden" id="officerShelterPanel">
+          <form id="addShelterForm" class="add-shelter-box">
+            <div class="input-row">
+              <div class="input-group"><label for="newFacName">Name</label><input type="text" id="newFacName"
+                  required /></div>
+              <div class="input-group"><label for="newFacCity">City</label><select id="newFacCity">
+                  <option>Karachi</option>
+                  <option>Lahore</option>
+                  <option>Islamabad</option>
+                  <option>Peshawar</option>
+                </select></div>
+            </div>
+            <div class="input-row">
+              <div class="input-group"><label for="newFacCat">Category</label><select id="newFacCat">
+                  <option>Shelter</option>
+                  <option>Food</option>
+                  <option>Medical</option>
+                  <option>Education</option>
+                </select></div>
+              <div class="input-group"><label for="newFacBeds">Beds</label><input type="number" id="newFacBeds" min="0"
+                  value="40" required /></div>
+            </div>
+            <div class="input-row">
+              <div class="input-group"><label for="newFacAddr">Address</label><input type="text" id="newFacAddr"
+                  required /></div>
+              <div class="input-group"><label for="newFacPhone">Helpline</label><input type="text" id="newFacPhone"
+                  required /></div>
+            </div>
+            <button type="submit" class="btn btn-glow btn-sm btn-full">+ Add Facility</button>
+          </form>
+          <div class="officer-queue" id="officerShelterList" style="margin-top:10px;max-height:220px;"></div>
+        </div>
+        <div class="officer-queue hidden" id="officerRecordsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="passModal">
+    <div class="modal printable-area">
+      <div class="modal-header no-print">
+        <div>
+          <h3>Verified Digital QR Aid Pass</h3>
+          <p>Scannable QR code pass for welfare desk verification.</p>
+        </div><button type="button" class="close-btn" id="closePassModal">&times;</button>
+      </div>
+      <div class="boarding-pass" id="aidPassBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay no-print" id="sosModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div><span class="kicker-pill kicker-rose">OFFICIAL HELPLINES + DEMO</span>
+          <h3>Emergency SOS & Direct Helplines</h3>
+          <p>Tap official numbers to call on mobile, or test demo alert below.</p>
+        </div><button type="button" class="close-btn" id="closeSosModal">&times;</button>
+      </div>
+      <div class="verified-helplines">
+        <a href="tel:115" class="helpline-link"><strong>Edhi Ambulance</strong><span>Dial 115</span></a>
+        <a href="tel:1020" class="helpline-link"><strong>Chhipa Rescue</strong><span>Dial 1020</span></a>
+        <a href="tel:1122" class="helpline-link"><strong>Rescue 1122</strong><span>Dial 1122</span></a>
+        <a href="tel:1043" class="helpline-link"><strong>Women Helpline</strong><span>Dial 1043</span></a>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:12px;"><strong>Demo Simulation Only (No live ambulance
+          API):</strong></p>
+      <div class="sos-options"><button type="button" class="btn btn-outline sos-trigger"
+          data-sos="Medical Simulation">Simulate Medical SOS</button><button type="button"
+          class="btn btn-outline sos-trigger" data-sos="Shelter Simulation">Simulate Shelter SOS</button></div>
+      <div id="sosConfirmMsg" class="sos-confirm hidden"></div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
